@@ -3,6 +3,13 @@
 Native Android version of the student study resources portal.
 Backend: **Google Cloud Firestore** (Database) + **Cloudinary** (25 GB Free File Storage, no credit card required).
 
+## Software & SDK Versions
+
+- **Kotlin:** `2.1.20` | **Android Gradle Plugin (AGP):** `8.7.3` | **Java:** `17`
+- **Android SDK:** `minSdk 24`, `compileSdk 35`, `targetSdk 35`
+- **Jetpack Compose BOM:** `2024.12.01` | **Navigation Compose:** `2.8.5`
+- **Firebase BOM:** `33.9.0` | **OkHttp:** `4.12.0` | **Retrofit:** `2.11.0` | **Coil:** `2.7.0`
+
 ## Quick Setup (100% Free, No Credit Card)
 
 ### 1. Cloud Firestore (Database)
