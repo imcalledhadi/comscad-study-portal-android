@@ -1,4 +1,4 @@
-# Comscad Portal – Android app (Kotlin + Jetpack Compose)
+# Comscad Portal - Android app (Kotlin + Jetpack Compose)
 
 Native Android version of the student study resources portal.
 Backend: **Google Cloud Firestore** (Database) + **Cloudinary** (25 GB Free File Storage, no credit card required).
@@ -17,7 +17,7 @@ Backend: **Google Cloud Firestore** (Database) + **Cloudinary** (25 GB Free File
 2. Go to the **Rules** tab, paste the rules from `firestore.rules`, and click **Publish**.
 3. Under **Build ▸ Authentication ▸ Sign-in method**, enable **Anonymous** sign-in (so app requests have valid authentication tokens).
 
-### 2. Cloudinary (Free File Storage – 25 GB)
+### 2. Cloudinary (Free File Storage - 25 GB)
 1. Sign up for free at [cloudinary.com](https://cloudinary.com/users/register_free) (no credit card needed).
 2. On your Cloudinary Dashboard, copy your **Cloud name**.
 3. Go to **Settings (gear icon ⚙) ▸ Upload presets** (under *Upload*):
