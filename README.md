@@ -46,3 +46,7 @@ Backend: **Google Cloud Firestore** (Database) + **Cloudinary** (25 GB Free File
 - **Admin Portal:**
   - Passkey configured in `app/src/main/java/com/comscad/portal/FirebaseConfig.kt` (`ADMIN_PASSKEY`).
   - Supports approving pending student uploads, editing resources, moving to trash, restoring, and permanently deleting documents.
+
+## 👤 Author
+
+- **Muhammad Abdul Hadi** - [Portfolio](https://abdulhadi-portfolio.web.app/) · [GitHub](https://github.com/imcalledhadi) · [LinkedIn](https://www.linkedin.com/in/imcalledhadi/)
