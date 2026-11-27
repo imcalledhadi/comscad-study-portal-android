@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "2717040838",
+    "project_id": "comscad",
+    "storage_bucket": "comscad.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:2717040838:android:ab31e85b54e96a47a6d7c7",
+        "android_client_info": {
+          "package_name": "comscad.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPR0rI5gR-zJSYHQBAtZbbt7K7venX7p0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:2717040838:android:ab31e85b54e96a47a6d7c7",
+        "android_client_info": {
+          "package_name": "com.comscad.portal"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPR0rI5gR-zJSYHQBAtZbbt7K7venX7p0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

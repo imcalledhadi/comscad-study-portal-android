@@ -1,0 +1,71 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isValidCategory(category) {
+      return category in [
+        'past-paper', 'quiz', 'assignment', 'lecture',
+        'lab-report', 'lab-manual', 'lab-task', 'notes', 'other'
+      ];
+    }
+
+    // =========================================================================
+    // COURSES:
+    // Anyone can read courses.
+    // Writes require authentication to prevent unauthorized tampering or wiping.
+    // =========================================================================
+    match /courses/{courseId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // =========================================================================
+    // INSTRUCTORS:
+    // Anyone can read instructors.
+    // Writes require authentication.
+    // =========================================================================
+    match /instructors/{instructorId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // =========================================================================
+    // RESOURCES (study materials, past papers, notes):
+    // - Everyone can read resources.
+    // - Students can submit new uploads, BUT strictly with status == 'pending'
+    //   and downloads_count == 0 (they cannot publish approved items directly).
+    // - Students can only increment the downloads_count (+1). They cannot alter
+    //   titles, file URLs, categories, or status.
+    // - Authenticated users/admins can approve, modify, trash, or delete.
+    // =========================================================================
+    match /resources/{resourceId} {
+      allow read: if true;
+
+      // Safe creation: enforce pending status and required fields
+      allow create: if (
+        request.resource.data.status == 'pending'
+        && request.resource.data.downloads_count == 0
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 2
+        && request.resource.data.title.size() <= 200
+        && isValidCategory(request.resource.data.category)
+        && request.resource.data.url is string
+      ) || isAuthenticated();
+
+      // Safe updates: only allow incrementing the downloads_count by 1
+      allow update: if (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['downloads_count'])
+        && request.resource.data.downloads_count == resource.data.downloads_count + 1
+      ) || isAuthenticated();
+
+      // Deletions are restricted to authenticated users/admins
+      allow delete: if isAuthenticated();
+    }
+  }
+}

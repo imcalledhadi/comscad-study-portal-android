@@ -1,0 +1,23 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    match /resources/{fileName} {
+      // Anyone can download study files
+      allow read: if true;
+
+      // Allow file uploads only if under 20MB and valid document/media types
+      allow create: if request.resource.size <= 20 * 1024 * 1024
+                    && (
+                      request.resource.contentType.matches('application/pdf') ||
+                      request.resource.contentType.matches('image/.*') ||
+                      request.resource.contentType.matches('application/.*') ||
+                      request.resource.contentType.matches('text/.*')
+                    );
+
+      // Prevent unauthorized users from overwriting or deleting stored files
+      allow update, delete: if request.auth != null;
+    }
+  }
+}
