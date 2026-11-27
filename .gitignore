@@ -1,8 +1,10 @@
 *.apk
 *.aab
-build/
 .gradle/
+build/
+app/build/
+local.properties
 .idea/
 .kotlin/
-local.properties
+google-services.json
 
