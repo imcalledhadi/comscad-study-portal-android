@@ -12,6 +12,12 @@ Backend: **Google Cloud Firestore** (Database) + **Cloudinary** (25 GB Free File
 
 ## Quick Setup (100% Free, No Credit Card)
 
+## Screenshots
+
+| Home / Courses | Resources | Details |
+| :---: | :---: | :---: |
+| ![Screen 1](screenshots/Screenshot_20261128_194857.jpg) | ![Screen 2](screenshots/Screenshot_20261128_194904.jpg) | ![Screen 3](screenshots/Screenshot_20261128_194910.jpg) |
+
 ### 1. Cloud Firestore (Database)
 1. In your Firebase Console for `comscad`, make sure **Firestore Database** is enabled (Click **Build ▸ Firestore Database ▸ Create database**).
 2. Go to the **Rules** tab, paste the rules from `firestore.rules`, and click **Publish**.
